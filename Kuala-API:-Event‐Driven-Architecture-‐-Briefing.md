@@ -1,4 +1,4 @@
-# Kuala API: Event-Driven Architecture - Executive Briefing
+# Kuala API: Event-Driven Architecture - Briefing
 
 ## 🎯 The Problem
 
