@@ -74,8 +74,8 @@ sequenceDiagram
     
     K-->>C: 200 OK<br/>{<br/>correlationId: uuid,<br/>status: "completed",<br/>currentStep: "invoice_generated",<br/>progress: {<br/>  totalSteps: 4,<br/>  completedSteps: 4,<br/>  percentage: 100<br/>},<br/>events: [<br/>  {type: "SubscriptionRequested", timestamp: "..."},<br/>  {type: "AccountReady", timestamp: "..."},<br/>  {type: "SubscriptionCreated", timestamp: "..."},<br/>  {type: "InvoiceGenerated", timestamp: "..."}<br/>],<br/>data: {...}<br/>}
 
-    Note over C,KB: GET SUBSCRIPTION FLOW
-    C->>K: GET /subscriptions/{subscriptionId}<br/>{authToken}
+    Note over C,KB: GET SUBSCRIPTION FLOW FOR CURRENT USER
+    C->>K: GET /subscriptions<br/>{authToken}
         
     K->>KB: Get Subscription Details<br/>GET /1.0/kb/subscriptions/{subscriptionId}
     
