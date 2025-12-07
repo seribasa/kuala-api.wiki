@@ -3,9 +3,9 @@ sequenceDiagram
     participant C as Client
     participant K as Kuala API (Edge Function)
     participant R as RabbitMQ
-    participant A as Account Service (Edge Function)
-    participant S as Subscription Service (Edge Function)
-    participant I as Invoice Service (Edge Function)
+    participant A as Account Service (New Container)
+    participant S as Subscription Service (New Container)
+    participant I as Invoice Service (New Container)
     participant DB as Supabase DB
     participant KB as Kill Bill
 
