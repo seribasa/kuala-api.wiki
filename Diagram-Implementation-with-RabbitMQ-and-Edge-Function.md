@@ -520,25 +520,11 @@ RabbitMQ messages are retried at the consumer level:
 
 ### Architecture
 
-```BASH
-┌─────────────────────┐
-│ subscription-events │ (main exchange)
-│      (topic)        │
-└──────────┬──────────┘
-           │
-           ▼
-┌─────────────────────┐     Failed messages
-│  subscription-      │────────────────────▶ ┌─────────────────────┐
-│  requested          │                      │ subscription-events-│
-│  (queue)            │                      │ dlx (dead letter    │
-└─────────────────────┘                      │ exchange)           │
-                                             └──────────┬──────────┘
-                                                        │
-                                                        ▼
-                                             ┌─────────────────────┐
-                                             │ subscription-dead-  │
-                                             │ letter (queue)      │
-                                             └─────────────────────┘
+``` mermaid
+flowchart LR
+    A["subscription-events (main exchange, topic)"] --> B["subscription-requested (queue)"]
+    B -- Failed messages --> C["subscription-events-dlx (dead letter exchange)"]
+    C --> D["subscription-dead-letter (queue)"]
 ```
 
 ### DLQ Message Headers
@@ -571,38 +557,30 @@ DLQ messages can be:
 
 The subscription request follows this state machine:
 
-```BASH
-                                    ┌─────────────┐
-                                    │  cancelled  │
-                                    └─────────────┘
-                                          ▲
-                                          │ (user cancellation)
-                                          │
-┌───────────┐     ┌──────────────┐     ┌──────────────────────┐
-│ requested │────▶│ account_ready│────▶│ creating_subscription│
-└───────────┘     └──────────────┘     └──────────────────────┘
-     │                   │                        │
-     │                   │                        │
-     ▼                   ▼                        ▼
-┌─────────┐        ┌─────────┐              ┌─────────┐
-│ failed  │◀───────│ failed  │◀─────────────│ failed  │
-└─────────┘        └─────────┘              └─────────┘
-     │
-     │ (retry)
-     ▼
-┌───────────┐
-│ requested │
-└───────────┘
+```mermaid
+flowchart LR
+    %% Main request flow
+    requested --> account_ready --> creating_subscription
 
-     ┌──────────────────────┐     ┌───────────────────┐     ┌───────────┐
-     │ subscription_created │────▶│ generating_invoice│────▶│ completed │
-     └──────────────────────┘     └───────────────────┘     └───────────┘
-                │                          │
-                │                          │
-                ▼                          ▼
-          ┌─────────┐                ┌─────────┐
-          │ failed  │                │ failed  │
-          └─────────┘                └─────────┘
+    %% Cancellation path
+    requested -. user cancellation .-> cancelled
+    account_ready -. user cancellation .-> cancelled
+    creating_subscription -. user cancellation .-> cancelled
+
+    %% Failed states for first segment
+    requested --> requested_failed[failed]
+    requested_failed -- retry --> requested
+
+    account_ready --> account_ready_failed[failed]
+    creating_subscription --> creating_subscription_failed[failed]
+
+    %% Successful creation to completion
+    creating_subscription --> subscription_created
+    subscription_created --> generating_invoice --> completed
+
+    %% Failed states for second segment
+    subscription_created --> subscription_created_failed[failed]
+    generating_invoice --> generating_invoice_failed[failed]
 ```
 
 ### Valid Transitions
