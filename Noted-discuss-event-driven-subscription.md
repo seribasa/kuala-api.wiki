@@ -10,3 +10,8 @@
 note:
 * Change flow state diagram.
 * 1 user only 1 correlation id
+
+23 jan
+* event duration for succeded event (complete flow)
+* number of message for each queue services
+* prevent data sensitive on log
