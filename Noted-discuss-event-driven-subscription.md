@@ -15,3 +15,4 @@ note:
 * event duration for succeded event (complete flow)
 * number of message for each queue services
 * prevent data sensitive on log
+* kuala api log correlation user_id & correlation_id
