@@ -1,5 +1,3 @@
-# **Simple Timeline - RabbitMQ & Edge Function Implementation**
-
 ## **Phase 1: Infrastructure & Environment Setup - 10 days**
 - Development Environment Setup - 3 days
 - Database Schema Design - 2 days
