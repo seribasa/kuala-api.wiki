@@ -505,9 +505,11 @@ Response 202:
   - Unit and integration tests
   - Test real-time status updates
 
+# correlationId is one to one relation to userId
+
 **API Contract:**
 ```typescript
-GET /subscriptions/status/:correlationId
+GET /subscriptions/status/
 Headers: Authorization: Bearer <token>
 
 Response 200:
