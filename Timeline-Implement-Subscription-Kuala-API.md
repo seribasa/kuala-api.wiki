@@ -67,6 +67,7 @@ With a team of 4-5 people working in parallel, this can be compressed to **8-10 
 ## **Phase 1: Infrastructure & Environment Setup** (Week 1-2)
 
 ### **1.1 Development Environment Setup** (3 days)
+Note: Implement API Gateway (KONG)
 
 #### Subtasks:
 - [ ] Set up local development environment
