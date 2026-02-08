@@ -120,10 +120,10 @@ Note: Implement API Gateway (KONG)
   - invoice-generated
   - subscription-dead-letter (DLQ)
   ```
-- [x] Configure queue properties
-  - Set TTL, max length, dead letter routing
-  - Enable message persistence
-  - Configure consumer prefetch
+**- [x] Configure queue properties**
+  **- Set TTL, max length, dead letter routing**
+  **- Enable message persistence**
+  **- Configure consumer prefetch**
 - [x] Create RabbitMQ management scripts
   - Setup script for creating exchanges/queues
   - Cleanup/reset scripts for development
