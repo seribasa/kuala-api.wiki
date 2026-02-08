@@ -70,15 +70,15 @@ With a team of 4-5 people working in parallel, this can be compressed to **8-10 
 Note: Implement API Gateway (KONG)
 
 #### Subtasks:
-- [ ] Set up local development environment
+- [x] Set up local development environment
   - Install Docker Desktop
   - Install Supabase CLI
   - Install RabbitMQ locally (via Docker)
   - Set up Kill Bill locally (via Docker Compose)
-- [ ] Configure environment variables
+- [x] Configure environment variables
   - Create `.env.development`, `.env.staging`, `.env.production`
   - Document all required environment variables
-- [ ] Set up version control
+- [x] Set up version control
   - Initialize Git repository structure
   - Create branch protection rules
   - Set up conventional commit standards
@@ -86,7 +86,7 @@ Note: Implement API Gateway (KONG)
 ### **1.2 Database Schema Design** (2 days)
 
 #### Subtasks:
-- [ ] Design saga state management tables
+- [x] Design saga state management tables
   ```sql
   -- state_transitions table
   -- subscription_states table
@@ -94,12 +94,12 @@ Note: Implement API Gateway (KONG)
   -- processed_events table (for idempotency)
   -- user_account_mappings table
   ```
-- [ ] Create database migration files
-- [ ] Add indexes for performance
+- [x] Create database migration files
+- [x] Add indexes for performance
   - Index on `correlation_id`
   - Index on `user_id`
   - Index on `entity_id` + `entity_type`
-- [ ] Create stored procedures/functions
+- [x] Create stored procedures/functions
   - `get_entity_state_history()`
   - `transition_state()`
   - `get_current_state()`
@@ -107,7 +107,7 @@ Note: Implement API Gateway (KONG)
 ### **1.3 RabbitMQ Setup** (2 days)
 
 #### Subtasks:
-- [ ] Design exchange and queue topology
+- [x] Design exchange and queue topology
   ```
   Exchanges:
   - subscription-events (topic)
@@ -120,20 +120,20 @@ Note: Implement API Gateway (KONG)
   - invoice-generated
   - subscription-dead-letter (DLQ)
   ```
-- [ ] Configure queue properties
+- [x] Configure queue properties
   - Set TTL, max length, dead letter routing
   - Enable message persistence
   - Configure consumer prefetch
-- [ ] Create RabbitMQ management scripts
+- [x] Create RabbitMQ management scripts
   - Setup script for creating exchanges/queues
   - Cleanup/reset scripts for development
-- [ ] Test RabbitMQ connection and publishing
+- [x] Test RabbitMQ connection and publishing
 
 ### **1.4 Kill Bill Setup** (2 days)
 
 #### Subtasks:
-- [ ] Deploy Kill Bill instance (local/staging)
-- [ ] Create catalog XML with subscription plans
+- [x] Deploy Kill Bill instance (local/staging)
+- [x] Create catalog XML with subscription plans
   ```xml
   <plan name="basic-monthly">
     <product>Basic</product>
@@ -153,18 +153,18 @@ Note: Implement API Gateway (KONG)
     </finalPhase>
   </plan>
   ```
-- [ ] Upload catalog to Kill Bill
-- [ ] Test Kill Bill API endpoints
+- [x] Upload catalog to Kill Bill
+- [x] Test Kill Bill API endpoints
   - Account creation
   - Subscription creation
   - Invoice generation
-- [ ] Document Kill Bill API authentication
+- [x] Document Kill Bill API authentication
 
 ### **1.5 Supabase Edge Functions Setup** (1 day)
 
 #### Subtasks:
-- [ ] Initialize Supabase project
-- [ ] Set up Edge Functions project structure
+- [x] Initialize Supabase project
+- [x] Set up Edge Functions project structure
   ```
   supabase/functions/
   ├── _shared/
@@ -176,8 +176,8 @@ Note: Implement API Gateway (KONG)
   ├── get-subscription/
   └── subscription-status/
   ```
-- [ ] Configure CORS and authentication
-- [ ] Set up function deployment pipeline
+- [x] Configure CORS and authentication
+- [x] Set up function deployment pipeline
 
 ---
 
