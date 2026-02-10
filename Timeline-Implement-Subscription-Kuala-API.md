@@ -120,10 +120,14 @@ Note: Implement API Gateway (KONG)
   - invoice-generated
   - subscription-dead-letter (DLQ)
   ```
-**- [x] Configure queue properties**
-  **- Set TTL, max length, dead letter routing**
-  **- Enable message persistence**
-  **- Configure consumer prefetch**
+- [x] Configure queue properties
+  - Set TTL, max length, dead letter routing
+we're not set TTL so Messages will stay in the queue until they are consumed and acknowledged (or rejected without requeue)
+Queue max-length ( x-max-length ,  x-max-length-bytes ) (Current - ignore it)
+Technically yes, you can ignore and not set them.
+But for robustness it’s better to set them plus a dead-letter policy in systems where producers might flood the queue.
+  - Enable message persistence
+  - Configure consumer prefetch
 - [x] Create RabbitMQ management scripts
   - Setup script for creating exchanges/queues
   - Cleanup/reset scripts for development
