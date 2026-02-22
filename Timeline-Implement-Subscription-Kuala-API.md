@@ -421,7 +421,7 @@ subscription-service/
   - Integrate with `SubscriptionStateManager`
   - Add state transition to `completed`
   - Implement compensation trigger for failures
-  - Add rollback logic (cancel subscription if invoice fails)
+  - Add rollback logic (cancel subscription if invoice fails) # NO NEED (MANUAL VERIFY BY ADMIN)
   
 - [ ] **Day 4: Event publishing & testing**
   - Publish `InvoiceGenerated` event
