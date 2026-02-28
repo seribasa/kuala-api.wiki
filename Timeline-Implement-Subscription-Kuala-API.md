@@ -547,6 +547,7 @@ Response 200:
   - Create `supabase/functions/get-subscription/index.ts`
   - Extract user from auth token
   - Query user-account mappings from database
+  - Checking the status of event is still pending or not if yes adjust the response
   - Fetch subscriptions from Kill Bill for each account
   
 - [ ] **Day 2: Response enrichment**
