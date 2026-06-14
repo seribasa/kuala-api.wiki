@@ -60,3 +60,8 @@ This document outlines the plan to orchestrate invoice payments using Kill Bill 
 - Deploy Bayeu migrations locally.
 - Run both Bayeu and Kuala Edge Functions locally.
 - Send a request to `kuala-api` `POST /invoices/{invoiceId}/pay` and verify that the DB records are successfully created in Bayeu (`orders`, `payments`, `transactions`) and that Kill Bill has the payment registered correctly.
+
+
+### Note
+- Buat sistem webhook di `bayeu` sehingga sistem lain (example: kuala-api) bisa mudah regis callback ke bayeu
+- Buat satu endpoint `/status` di `bayeu` untuk ngecek status `payment` dan `transaction` di `DB bayeu`
